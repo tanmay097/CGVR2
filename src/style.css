@@ -1,0 +1,168 @@
+/* Clean medical theme: white + teal, readable, mobile friendly */
+:root {
+  --teal: #0f8f8a;
+  --teal-dark: #0a6e6a;
+  --teal-light: #e3f5f4;
+  --ink: #16323a;
+  --muted: #5d7880;
+  --panel: rgba(255, 255, 255, 0.94);
+  --shadow: 0 6px 24px rgba(10, 60, 70, 0.15);
+  --ok: #19a463;
+  --bad: #d64545;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink); background: #eef7f7;
+  -webkit-tap-highlight-color: transparent;
+}
+canvas { display: block; position: fixed; inset: 0; touch-action: none; z-index: 1; }
+
+/* The overlay covers the screen but lets clicks through to the canvas,
+   except on its panels/buttons. */
+#overlay { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+#overlay .panel, #overlay button, #start-screen { pointer-events: auto; }
+body.ar #overlay { pointer-events: auto; } /* AR: overlay receives pinch gestures */
+.hidden { display: none !important; }
+
+/* ---------- start screen ---------- */
+#start-screen {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, rgba(227,245,244,0.82), rgba(255,255,255,0.6));
+  backdrop-filter: blur(3px); padding: 20px;
+}
+.start-card {
+  background: var(--panel); border-radius: 22px; box-shadow: var(--shadow);
+  padding: 32px 28px; max-width: 440px; width: 100%; text-align: center;
+}
+.logo { font-size: 52px; }
+h1 { margin: 6px 0 8px; color: var(--teal-dark); font-size: 1.8rem; }
+.subtitle { color: var(--muted); line-height: 1.5; margin: 0 0 22px; }
+.start-buttons { display: flex; flex-direction: column; gap: 12px; }
+.status { font-size: 0.85rem; color: var(--muted); margin: 16px 0 6px; min-height: 1.2em; }
+.link { background: none; border: none; color: var(--teal); cursor: pointer; font-size: 0.9rem; text-decoration: underline; }
+
+/* ---------- buttons ---------- */
+.btn {
+  font: inherit; font-weight: 600; font-size: 0.92rem;
+  border: 1.5px solid var(--teal); color: var(--teal-dark); background: #fff;
+  border-radius: 12px; padding: 9px 14px; cursor: pointer; white-space: nowrap;
+  transition: background .15s, color .15s, transform .08s;
+}
+.btn:active { transform: scale(0.96); }
+.btn:hover:not(:disabled) { background: var(--teal-light); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.primary, .btn.toggle.on { background: var(--teal); color: #fff; }
+.btn.big { padding: 14px; font-size: 1.05rem; border-radius: 14px; }
+.btn.small { padding: 6px 10px; font-size: 0.82rem; }
+.btn.icon { padding: 6px 11px; font-size: 1.05rem; }
+.btn.danger { border-color: var(--bad); color: var(--bad); }
+
+.panel { background: var(--panel); border-radius: 16px; box-shadow: var(--shadow); }
+.chip {
+  display: inline-block; background: var(--teal-light); color: var(--teal-dark);
+  font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+
+/* ---------- HUD ---------- */
+.topbar {
+  position: absolute; top: 12px; left: 12px; right: 12px; display: flex; align-items: center;
+  gap: 10px; padding: 8px 12px; max-width: 520px;
+}
+.topbar .title { font-weight: 700; color: var(--teal-dark); flex: 1; }
+
+#toolbar {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; gap: 8px; align-items: center; padding: 10px 12px;
+  max-width: calc(100% - 24px); overflow-x: auto;
+}
+.group-label { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.sep { width: 1px; align-self: stretch; background: #cfe3e3; margin: 0 2px; }
+
+#info-panel {
+  position: absolute; top: 76px; right: 12px; width: 320px; max-width: calc(100% - 24px);
+  padding: 18px 18px 12px; max-height: calc(100% - 170px); overflow-y: auto;
+  animation: slide-in .25s ease-out;
+}
+#info-panel h2 { margin: 10px 0 6px; color: var(--teal-dark); }
+#info-panel h3 { margin: 14px 0 4px; font-size: 0.85rem; text-transform: uppercase; color: var(--muted); }
+#info-panel p { line-height: 1.5; margin: 0; }
+#info-panel ul { padding-left: 18px; margin: 4px 0; line-height: 1.5; }
+.close { position: absolute; top: 10px; right: 10px; border: none; }
+@keyframes slide-in { from { opacity: 0; transform: translateX(20px); } }
+
+#quiz-bar {
+  position: absolute; top: 76px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+}
+#quiz-prompt { font-weight: 700; font-size: 1.1rem; color: var(--teal-dark); }
+
+#ar-controls, #vr-controls {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 86px;
+  padding: 10px 12px; text-align: center; max-width: calc(100% - 24px);
+}
+#ar-controls p, #vr-controls p { margin: 0 0 8px; font-size: 0.88rem; color: var(--muted); }
+#vr-controls p { margin: 0; }
+#ar-controls .row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+kbd { background: var(--teal-light); border-radius: 4px; padding: 1px 5px; font-size: .8rem; }
+
+#toast {
+  position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) scale(0.9);
+  padding: 14px 22px; border-radius: 14px; font-weight: 700; color: #fff; font-size: 1.1rem;
+  opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; box-shadow: var(--shadow);
+  background: var(--teal); text-align: center;
+}
+#toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+#toast.ok { background: var(--ok); }
+#toast.bad { background: var(--bad); }
+
+/* In AR the toolbar sits above the AR controls; hide the top bar title */
+body.ar #hud .topbar .title { visibility: hidden; }
+body.ar #toolbar { bottom: 14px; }
+body.vr #toolbar { display: none; }
+
+@media (max-width: 640px) {
+  #info-panel { top: auto; bottom: 150px; right: 12px; left: 12px; width: auto; max-height: 40%; }
+  body.ar #info-panel { bottom: 200px; }
+  #quiz-bar { width: calc(100% - 24px); justify-content: space-between; }
+  #quiz-prompt { font-size: 0.98rem; }
+  .btn { font-size: 0.85rem; padding: 8px 11px; }
+}
+
+/* ---------- camera body-tracking AR ---------- */
+#cam-video {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0; background: #000; /* below the canvas (z 1) */
+}
+#cam-controls {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 86px;
+  padding: 10px 12px; text-align: center; max-width: calc(100% - 24px);
+}
+#cam-controls p { margin: 0 0 8px; font-size: 0.9rem; font-weight: 600; color: var(--teal-dark); }
+#cam-controls .row, #vr-controls .row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; align-items: center; }
+#vr-controls .row { margin-top: 8px; }
+#cam-select {
+  font: inherit; font-size: 0.85rem; padding: 6px 8px; border-radius: 10px;
+  border: 1.5px solid var(--teal); color: var(--teal-dark); max-width: 220px;
+}
+/* Scanning line sweeps while no person is detected */
+#scanline { display: none; }
+body.camar.scanning #scanline {
+  display: block; position: fixed; left: 0; right: 0; height: 3px; top: 0;
+  background: linear-gradient(90deg, transparent, #2ee6d6, transparent);
+  box-shadow: 0 0 18px 4px rgba(46, 230, 214, 0.6);
+  animation: scan 2.4s ease-in-out infinite alternate;
+}
+@keyframes scan { from { top: 8%; } to { top: 92%; } }
+
+/* Cardboard split-screen: hide the HTML UI except a small exit button */
+body.stereo #hud > *:not(#vr-controls) { display: none !important; }
+body.stereo #vr-controls { bottom: 8px; padding: 4px 6px; }
+body.stereo #vr-controls .vr-hint, body.stereo #btn-gyro { display: none; }
+
+/* VR (in-browser): hint box top-right so it doesn't cover the 3D buttons */
+#vr-controls { top: 76px; bottom: auto; left: auto; right: 12px; transform: none; max-width: 300px; }
+#vr-controls p { font-size: 0.8rem; }
+body.stereo #vr-controls { top: auto; bottom: 8px; left: 50%; right: auto; transform: translateX(-50%); }

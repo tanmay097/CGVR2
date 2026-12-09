@@ -1,0 +1,90 @@
+{
+  "brain": {
+    "name": "Brain",
+    "system": "Nervous system",
+    "color": "#e8a0b4",
+    "function": "The body's control centre: it processes senses, controls movement, stores memories and regulates breathing, heart rate and hormones.",
+    "facts": [
+      "Contains about 86 billion neurons.",
+      "Uses roughly 20% of the body's energy while being only ~2% of its weight.",
+      "Is about 75% water."
+    ]
+  },
+  "heart": {
+    "name": "Heart",
+    "system": "Circulatory system",
+    "color": "#c8243a",
+    "function": "A muscular pump with four chambers that pushes blood through the lungs (to collect oxygen) and then around the whole body.",
+    "facts": [
+      "Beats about 100,000 times a day (~72 bpm at rest).",
+      "Pumps roughly 7,500 litres of blood daily.",
+      "Has its own electrical pacemaker: the sinoatrial (SA) node."
+    ]
+  },
+  "lungs": {
+    "name": "Lungs",
+    "system": "Respiratory system",
+    "color": "#f2a1a1",
+    "function": "Exchange gases: oxygen from the air passes into the blood and carbon dioxide passes out to be exhaled.",
+    "facts": [
+      "Contain around 480 million tiny air sacs (alveoli).",
+      "Spread out, their surface area is about the size of a tennis court.",
+      "The left lung is smaller to make room for the heart."
+    ]
+  },
+  "liver": {
+    "name": "Liver",
+    "system": "Digestive system",
+    "color": "#8b2f23",
+    "function": "Filters toxins from the blood, makes bile to digest fats, stores sugar as glycogen and produces important proteins.",
+    "facts": [
+      "The largest internal organ (~1.5 kg).",
+      "Can regrow from as little as 25% of its tissue.",
+      "Performs more than 500 different jobs."
+    ]
+  },
+  "stomach": {
+    "name": "Stomach",
+    "system": "Digestive system",
+    "color": "#e3a46b",
+    "function": "Stores food and churns it with acid and enzymes, turning it into a semi-liquid (chyme) for the intestines.",
+    "facts": [
+      "Its acid has a pH of about 1.5–3.5.",
+      "Grows a new lining every few days so it doesn't digest itself.",
+      "Can stretch to hold about 1–1.5 litres."
+    ]
+  },
+  "kidneys": {
+    "name": "Kidneys",
+    "system": "Urinary system",
+    "color": "#9e3b4f",
+    "function": "Filter waste and extra water out of the blood to make urine, and balance salts and blood pressure.",
+    "facts": [
+      "Filter about 180 litres of blood plasma every day.",
+      "Each contains around 1 million filtering units (nephrons).",
+      "You can live a healthy life with just one."
+    ]
+  },
+  "intestines": {
+    "name": "Intestines",
+    "system": "Digestive system",
+    "color": "#e6b49a",
+    "function": "The small intestine absorbs nutrients into the blood; the large intestine absorbs water and forms waste.",
+    "facts": [
+      "The small intestine is about 6 metres long.",
+      "Finger-like villi give it a huge absorbing surface.",
+      "Home to trillions of helpful gut bacteria."
+    ]
+  },
+  "skeleton": {
+    "name": "Skeleton",
+    "system": "Skeletal system",
+    "color": "#f1ead8",
+    "function": "The body's framework: supports and protects organs, anchors muscles for movement, makes blood cells and stores calcium.",
+    "facts": [
+      "An adult has 206 bones.",
+      "The femur (thigh bone) is the longest and strongest bone.",
+      "Bone marrow makes about 2 million red blood cells every second."
+    ]
+  }
+}

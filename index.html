@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#0f8f8a" />
+  <title>Human Body Explorer</title>
+</head>
+<body>
+  <!--
+    #overlay holds ALL HTML UI. In AR it becomes the WebXR "DOM overlay"
+    root, so the same buttons/panels are drawn on top of the camera feed.
+  -->
+  <!-- Live camera feed for the camera body-tracking AR mode (behind the canvas) -->
+  <video id="cam-video" class="hidden" playsinline muted autoplay></video>
+
+  <div id="overlay">
+
+    <!-- ================= START SCREEN ================= -->
+    <section id="start-screen">
+      <div class="start-card">
+        <div class="logo">🫀</div>
+        <h1>Human Body Explorer</h1>
+        <p class="subtitle">Explore anatomy in 3D, place a body on your table in AR,
+          or travel through a blood vessel into the heart in VR.</p>
+        <div class="start-buttons">
+          <button id="btn-3d" class="btn primary big">🖱️ Explore in 3D</button>
+          <button id="btn-ar" class="btn big" disabled>📱 Enter AR</button>
+          <button id="btn-vr" class="btn big" disabled>🥽 Enter VR</button>
+        </div>
+        <p id="xr-status" class="status">Checking WebXR support…</p>
+        <button id="btn-cam-ar" class="link">📷 Body-tracking AR with a camera / iPhone →</button>
+      </div>
+    </section>
+
+    <!-- ================= HUD (in-app UI) ================= -->
+    <section id="hud" class="hidden">
+      <header class="topbar panel">
+        <button id="btn-back" class="btn icon" title="Back to start">←</button>
+        <span class="title">Human Body Explorer</span>
+        <span id="mode-chip" class="chip">3D</span>
+      </header>
+
+      <!-- Layer toggles + tools (desktop & AR) -->
+      <nav id="toolbar" class="panel">
+        <span class="group-label">Layers</span>
+        <button class="btn toggle on" data-layer="skin">Skin</button>
+        <button class="btn toggle" data-layer="muscles">Muscles</button>
+        <button class="btn toggle" data-layer="skeleton">Skeleton</button>
+        <button class="btn toggle on" data-layer="organs">Organs</button>
+        <span class="sep"></span>
+        <button id="btn-explode" class="btn toggle">💥 Explode</button>
+        <button id="btn-labels" class="btn toggle on">🏷️ Labels</button>
+        <button id="btn-quiz" class="btn toggle">❓ Quiz</button>
+      </nav>
+
+      <!-- Organ info panel -->
+      <aside id="info-panel" class="panel hidden">
+        <button id="info-close" class="btn icon close" title="Close">✕</button>
+        <span id="info-system" class="chip"></span>
+        <h2 id="info-name"></h2>
+        <p id="info-function"></p>
+        <h3>Quick facts</h3>
+        <ul id="info-facts"></ul>
+      </aside>
+
+      <!-- Quiz bar -->
+      <div id="quiz-bar" class="panel hidden">
+        <span id="quiz-prompt">Tap the liver</span>
+        <span id="quiz-score" class="chip">0 / 0</span>
+        <button id="quiz-skip" class="btn small">Skip</button>
+        <button id="quiz-end" class="btn small">End</button>
+      </div>
+
+      <!-- AR-only controls -->
+      <div id="ar-controls" class="panel hidden">
+        <p id="ar-hint">Move your phone slowly to find a surface, then tap to place the body.</p>
+        <div class="row">
+          <button class="btn" data-ar="scale-down" title="Smaller">－</button>
+          <button class="btn" data-ar="scale-up" title="Bigger">＋</button>
+          <button class="btn" data-ar="rot-left" title="Rotate left">⟲</button>
+          <button class="btn" data-ar="rot-right" title="Rotate right">⟳</button>
+          <button class="btn" data-ar="move">📍 Move</button>
+          <button class="btn danger" data-ar="exit">Exit AR</button>
+        </div>
+      </div>
+
+      <!-- VR in-browser controls (no headset) -->
+      <div id="vr-controls" class="panel hidden">
+        <p class="vr-hint">Drag to look · click organs or 3D buttons<br><kbd>←</kbd><kbd>→</kbd> tour stops · <kbd>J</kbd> journey · <kbd>T</kbd> tour<br><kbd>Space</kbd> pause/auto · <kbd>F</kbd> speed · <kbd>Esc</kbd> exit</p>
+        <div class="row">
+          <button id="btn-gyro" class="btn small toggle">📱 Gyro look</button>
+          <button id="btn-cardboard" class="btn small toggle">👓 Cardboard</button>
+        </div>
+      </div>
+
+      <!-- Camera body-tracking AR controls -->
+      <div id="cam-controls" class="panel hidden">
+        <p id="cam-status">Starting camera…</p>
+        <div class="row">
+          <select id="cam-select" title="Camera"></select>
+          <button id="cam-mirror" class="btn small toggle" title="Mirror the image (selfie view)">⇋ Mirror</button>
+          <button id="cam-exit" class="btn small danger">Exit AR</button>
+        </div>
+      </div>
+      <div id="scanline"></div>
+
+      <div id="toast"></div>
+    </section>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
